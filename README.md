@@ -2,6 +2,27 @@
 
 RoadWatch is a local-first road-surface monitoring system. It captures road imagery, runs a YOLO computer-vision model, and records detections and alerts for review. The browser camera and ESP32-CAM both send frames to the Python inference host; the ESP32-CAM is a capture device, not a YOLO inference processor.
 
+## Workflow
+
+```mermaid
+flowchart TD
+    BrowserCam["Browser webcam"] -->|"JPEG frames"| API["Flask API"]
+    Media["Image or video upload"] -->|"image / sampled frames"| API
+    ESP32["ESP32-CAM"] -->|"JPEG over local Wi-Fi"| API
+
+    API --> Prep["Decode and validate frame"]
+    Prep --> YOLO["YOLO / CNN inference"]
+    YOLO --> Result["Boxes, classes, confidence, timing"]
+    Result --> Store["SQLite telemetry"]
+    Result --> Threshold{"Pothole count meets alert threshold?"}
+    Threshold -->|"Yes"| Alert["Raise pothole alert"]
+    Threshold -->|"No"| Dashboard["RoadWatch dashboard"]
+    Alert --> Dashboard
+    Store -->|"Recent event history"| Dashboard
+```
+
+Each processed frame is recorded in SQLite, including frames with no detections. Alerts are returned to the dashboard/API when a frame meets the configured threshold.
+
 ## What is included
 
 - Python/Flask service for image uploads, sampled video analysis, browser webcam frames, and ESP32-CAM JPEG frames.
@@ -32,7 +53,7 @@ The browser camera can be used without the ESP32 hardware. Browser camera access
 ## Software
 
 - Python 3.10 or later and `pip`.
-- Flask, NumPy, OpenCV headless, Ultralytics, and the compatible PyTorch build installed by the selected Ultralytics/PyTorch package set.
+- Flask, NumPy, OpenCV, Ultralytics, and the compatible PyTorch build installed by the selected Ultralytics/PyTorch package set.
 - Arduino IDE or Arduino CLI with the ESP32 board support package. Select the AI Thinker ESP32-CAM board and install the ESP32 camera libraries provided by that package.
 
 For GPU inference, install the PyTorch build matching the host's CUDA driver before installing Ultralytics, following the [official PyTorch installation selector](https://pytorch.org/get-started/locally/).
