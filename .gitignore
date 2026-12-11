@@ -1,0 +1,31 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+instance/
+uploads/*
+!.gitkeep
+
+# Local model checkpoints and captured/training media are not source files.
+*.pt
+*.onnx
+*.engine
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+Weights/
+dataset/*
+!dataset/data.yaml
+!dataset/README.dataset.txt
+!dataset/README.roboflow.txt
+yolov8_instance_segmentation_on_custom_dataset.ipynb
+
+# Keep private credentials, including any local ESP32 configuration, out of Git.
+arduino/webcam1/secrets.h
+.env
+access key.txt
+*firebase*connectivity*.txt

@@ -1,0 +1,13 @@
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 1
+names: ['pothole']
+
+roboflow:
+  workspace: ketan-vbp5q
+  project: real-time-pothole-detection-jutqz
+  version: 2
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/ketan-vbp5q/real-time-pothole-detection-jutqz/dataset/2
